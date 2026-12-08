@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>喫茶 which｜archive site｜ホットケーキ？パンケーキ？</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Antique&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<main>
+<div class="top"><div style="display:flex;align-items:flex-end;gap:8px"><div class="sign"><small>COFFEE</small><b>喫茶 which</b></div><span class="as">archive site</span></div><span id="dots"></span></div>
+<nav class="nav"><button data-nav="title">つくる</button><button data-nav="gallery">過去のメニュー</button><button data-nav="stats">経営</button><button data-nav="ex">他店様</button></nav>
+<div class="stagebox"><div id="stage"></div></div>
+
+<button class="back" id="back" hidden>← もどる</button>
+<section class="scene" id="s-title">
+<div class="hero"><svg viewBox='0 0 90 110' width='84' height='102' aria-hidden='true'><defs><radialGradient id='gl'><stop offset='0' stop-color='#ffd37a' stop-opacity='.7'/><stop offset='1' stop-color='#ffd37a' stop-opacity='0'/></radialGradient></defs><circle cx='45' cy='72' r='44' fill='url(#gl)'/><line x1='45' y1='0' x2='45' y2='22' stroke='#6e5230' stroke-width='2'/><rect x='38' y='20' width='14' height='6' rx='2' fill='#6e5230'/><g stroke='#2b1b12' stroke-width='2' stroke-linejoin='round'><polygon points='30,26 37.5,26 27.5,80 10,80' fill='#b3262f'/><polygon points='37.5,26 45,26 45,80 27.5,80' fill='#e8a31f'/><polygon points='45,26 52.5,26 62.5,80 45,80' fill='#2f8a4f'/><polygon points='52.5,26 60,26 80,80 62.5,80' fill='#2a63b8'/></g><rect x='9' y='80' width='72' height='4' rx='2' fill='#6e5230'/><circle cx='45' cy='90' r='6' fill='#ffe9a8'/></svg></div>
+<h1 style="font-size:2.3rem;letter-spacing:.3em">MAKE</h1>
+<p class="sub">あなたは喫茶店のマスター<br>焼いて、のせて、メニューに追加しよう</p>
+<button class="big" id="start">開店</button>
+</section>
+
+<section class="scene" id="s-mold" hidden>
+<h2>① 型と器をえらぶ</h2><p class="sub">型を使うときれいな丸、使わないと自然ないびつな丸になるよ。</p>
+<b>型</b><div class="chips" id="c-mold"></div>
+<b>出すときの器</b><div class="chips" id="c-vessel"></div>
+<button class="big" data-next="pour">生地をたらしに行く</button>
+</section>
+
+<section class="scene" id="s-pour" hidden>
+<h2>② 生地をたらす</h2><p class="sub">フライパンで焼くよ。ボタンを押している間、生地がひろがるから、好きな大きさで離そう。</p>
+<button class="big" id="hold">押して生地をたらす</button>
+<div class="msg" id="pmsg"></div>
+</section>
+
+<section class="scene" id="s-flip" hidden>
+<h2>③ ひっくり返そう</h2><p class="sub">動くマークの位置でタップすると、焼き上がりが変わるよ。</p>
+<div class="gauge"><div id="mark"></div></div>
+<div class="gl"><span>はやい</span><span>ちょうどいい</span><span>おそい</span></div>
+<div class="legend"><div><i style="background:#5c5"></i>みどり：ふっくら厚め</div><div><i style="background:#f0c040"></i>きいろ：ふつう</div><div><i style="background:#e66"></i>あか：ぺたんこ</div></div>
+<div class="msg" id="live"></div>
+<button class="big" id="flipbtn">ひっくり返す！</button>
+<div class="msg" id="fmsg"></div>
+</section>
+
+<section class="scene" id="s-stack" hidden>
+<h2>④ 何枚かさねる？</h2><p class="sub" id="vmsg"></p>
+<div class="chips" id="c-stack"></div>
+<button class="big" data-next="top">つぎへ</button>
+</section>
+
+<section class="scene" id="s-top" hidden>
+<h2>⑤ のせる</h2><p class="sub">タップでのせたり、とったり。</p>
+<div class="chips" id="c-top"></div>
+<button class="big" data-next="drink">つぎへ</button>
+</section>
+
+<section class="scene" id="s-drink" hidden>
+<h2>⑥ のみものをそえる</h2>
+<div class="chips" id="c-drink"></div>
+<button class="big" data-next="name">お客さんに出す</button>
+</section>
+
+<section class="scene" id="s-name" hidden>
+<div class="bubble" id="bub">おまたせしました！こちら（　）です</div>
+<div class="chips" id="c-name"></div>
+<input type="text" id="why" maxlength="60" placeholder="どうしてそう呼んだ？（必須・ひとことでOK）">
+<button class="big" id="serve">メニューに追加</button>
+<div class="msg" id="nmsg"></div>
+</section>
+
+<section class="scene" id="s-done" hidden>
+<h2>🍽 メニューに追加したよ！</h2>
+<p class="sub" id="dnote"></p>
+<button class="big" id="again">もう一皿つくる</button>
+<button class="big" data-next="gallery">過去のメニュー</button>
+<button class="big" data-next="stats">経営を見る</button>
+</section>
+<section class="scene" id="s-gallery" hidden>
+<h2>📖 過去のメニュー</h2><p class="note" id="src"></p>
+<div class="chips" id="c-gf"></div>
+<input type="text" id="gq" placeholder="理由のことばでさがす（例：重ね　ふっくら　昔ながら）" hidden>
+<div class="grid" id="glist"></div>
+</section>
+<section class="scene" id="s-stats" hidden>
+<h2>📈 経営</h2><p class="note" id="src2"></p>
+<div id="statbody"></div>
+</section>
+<section class="scene" id="s-ex" hidden>
+<h2>👀 他店様はどっちに見える？</h2><p class="sub">お店の名前や表記は伏せてあるよ。見た目だけで選んでね。</p>
+<div id="exbody"></div>
+</section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
